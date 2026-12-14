@@ -16,9 +16,7 @@ from src.scheduler.jobs.market_daily_bars_job import MarketDailyBarsJob
 from src.scheduler.jobs.outcome_evaluation_job import OutcomeEvaluationJob
 from src.scheduler.jobs.research_job import ResearchJob
 from src.scheduler.jobs.sec_edgar_job import SECEdgarJob
-from src.scheduler.jobs.strategy_evolution_job import StrategyEvolutionJob
 from src.scheduler.jobs.trading_preopen_job import TradingPreopenJob
-from src.scheduler.jobs.trading_reflection_job import TradingReflectionJob
 
 logger = get_logger(__name__)
 
@@ -87,6 +85,4 @@ def build_scheduler_jobs() -> list[BaseJob]:
         IntradaySignalRefreshJob(),
         MarketDailyBarsJob(),
         OutcomeEvaluationJob(),
-        TradingReflectionJob(),
-        StrategyEvolutionJob(),
     ]

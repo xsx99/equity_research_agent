@@ -36,6 +36,10 @@ FINNHUB_API_KEY=your_finnhub_key
 MARKETAUX_API_KEY=your_marketaux_key
 FRED_API_KEY=your_fred_key          # optional economic release calendar
 FMP_API_KEY=your_fmp_key            # optional paid economic calendar fallback
+
+# Scheduled paper orders are paused. Keep both false to retain analysis without submitting orders.
+TRADING_EXECUTE_PAPER_ORDERS=false
+TRADING_EXECUTE_PAPER_OPTION_ORDERS=false
 ```
 
 ## First-time Setup
@@ -100,8 +104,8 @@ The certificate is generated automatically on first nginx startup and stored in 
 | Trading pre-open       | 8:45 AM Mon–Fri        | fixed in code, `America/New_York`                        |
 | Manual ticker review   | 8:50 AM Mon–Fri        | fixed in code, `America/New_York`                        |
 | Intraday refresh       | Hourly 10:00-15:00 Mon–Fri | fixed in code, `America/New_York`                   |
-| Trading reflection     | 4:20 PM Mon–Fri        | fixed in code, `America/New_York`                        |
-| Strategy evolution     | 4:50 PM Mon–Fri        | fixed in code, `America/New_York`                        |
+
+Trading reflection and strategy evolution are currently excluded from the default scheduler job set. Their explicit manual entrypoints remain available.
 
 Set `RESEARCH_RUN_ON_STARTUP=true` or `EVAL_RUN_ON_STARTUP=true` in the env file to trigger a run immediately when the scheduler container starts.
 

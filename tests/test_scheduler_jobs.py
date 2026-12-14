@@ -286,8 +286,6 @@ class TestBuildSchedulerJobs:
             "intraday_signal_refresh",
             "market_daily_bars",
             "outcome_evaluation",
-            "trading_reflection",
-            "strategy_evolution",
         ]
 
 

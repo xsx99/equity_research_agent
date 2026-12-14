@@ -71,7 +71,7 @@ def _env_bool(name: str, default: bool) -> bool:
     return os.getenv(name, str(default)).strip().lower() in ("1", "true", "yes", "y")
 
 
-TRADING_EXECUTE_PAPER_ORDERS = _env_bool("TRADING_EXECUTE_PAPER_ORDERS", True)
+TRADING_EXECUTE_PAPER_ORDERS = _env_bool("TRADING_EXECUTE_PAPER_ORDERS", False)
 TRADING_EXECUTE_PAPER_OPTION_ORDERS = _env_bool("TRADING_EXECUTE_PAPER_OPTION_ORDERS", False)
 
 if APP_ENV in {"prod", "production"} and not REFLECTION_MODEL_CONFIGURED:
